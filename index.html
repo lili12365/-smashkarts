@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smash Karts Online | Play Fast Browser Kart Battles on smashkarts.world</title>
+  <meta name="description" content="Play Smash Karts online on smashkarts.world. Jump into a fast browser-based action kart battle game, learn power-up basics, and discover why players keep searching for Smash Karts unblocked for school.">
+  <meta name="keywords" content="Smash Karts, Smash Karts online, Smash Karts unblocked for school, Smash Karts how to play power-ups, action kart battle game, io kart battle game, best kart games like Smash Karts">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://smashkarts.world/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="smashkarts.world">
+  <meta property="og:title" content="Smash Karts Online | Play Fast Browser Kart Battles">
+  <meta property="og:description" content="Launch Smash Karts online in your browser, battle with wild power-ups, and explore guides for controls, match flow, and game search intent.">
+  <meta property="og:url" content="https://smashkarts.world/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Smash Karts Online | smashkarts.world">
+  <meta name="twitter:description" content="Play Smash Karts online, learn how to use power-ups, and browse a polished one-page game hub built for fast access.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          colors: {
+            shell: "#f4f6fb",
+            ink: "#162033",
+            mist: "#6b7891",
+            line: "rgba(125, 149, 191, 0.2)",
+            accent: "#4b7cff",
+            ocean: "#7dc4ff",
+            mint: "#b4efd8"
+          },
+          boxShadow: {
+            panel: "0 24px 80px rgba(19, 37, 74, 0.10)",
+            soft: "0 12px 30px rgba(19, 37, 74, 0.08)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(89, 125, 255, 0.26), transparent 28%),
+        radial-gradient(circle at 84% 4%, rgba(34, 211, 238, 0.18), transparent 22%),
+        linear-gradient(180deg, #050914 0%, #0b1324 38%, #111b2f 100%);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .noise::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(4px);
+      opacity: 0.8;
+    }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(128, 148, 189, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(128, 148, 189, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent);
+    }
+
+    .frame-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      background: linear-gradient(180deg, rgba(11, 19, 36, 0.98), rgba(7, 12, 23, 0.94));
+      box-shadow: 0 24px 80px rgba(5, 9, 20, 0.35);
+    }
+
+    .frame-wrap iframe {
+      width: 100%;
+      min-height: 680px;
+      border: 0;
+      display: block;
+      background: #050914;
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: -120% auto auto -40%;
+      width: 42%;
+      height: 280%;
+      transform: rotate(18deg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08));
+      pointer-events: none;
+    }
+
+    .game-card {
+      display: block;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 12px 30px rgba(19, 37, 74, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(19, 37, 74, 0.16);
+    }
+
+    .game-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(125, 196, 255, 0.3), rgba(180, 239, 216, 0.45));
+    }
+
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .game-card:hover .game-thumb img {
+      transform: scale(1.06);
+      filter: saturate(1.1) contrast(1.02);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .search-shell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(9, 15, 29, 0.78);
+      padding: 0.85rem 1rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .search-shell input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #eef4ff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-shell input::placeholder {
+      color: rgba(226, 232, 240, 0.58);
+    }
+
+    .search-shell-light {
+      border-color: rgba(148, 163, 184, 0.24);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 24px rgba(19, 37, 74, 0.06);
+    }
+
+    .search-shell-light input {
+      color: #162033;
+    }
+
+    .search-shell-light input::placeholder {
+      color: rgba(100, 116, 139, 0.75);
+    }
+
+    .floating-cta {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(135deg, #5b7cff, #21c5f6);
+      padding: 0.95rem 1.2rem;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 20px 50px rgba(33, 57, 117, 0.34);
+    }
+
+    .floating-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        radial-gradient(circle at top right, rgba(91, 124, 255, 0.18), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(33, 197, 246, 0.14), transparent 24%),
+        linear-gradient(180deg, rgba(12, 19, 35, 0.94), rgba(6, 11, 22, 0.96));
+      box-shadow: 0 28px 100px rgba(5, 9, 20, 0.4);
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 90%);
+      pointer-events: none;
+    }
+
+    .hero-shell > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dark-panel {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(11, 18, 33, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .frame-wrap-dark {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background:
+        radial-gradient(circle at top, rgba(91, 124, 255, 0.16), transparent 28%),
+        linear-gradient(180deg, rgba(12, 19, 35, 0.98), rgba(3, 7, 16, 0.98));
+      box-shadow: 0 24px 80px rgba(5, 9, 20, 0.42);
+    }
+
+    .frame-wrap-dark iframe {
+      background: #050914;
+    }
+
+    .player-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .player-toolbar-button,
+    .modal-action,
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.7rem 1rem;
+      color: #eef4ff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .player-toolbar-button:hover,
+    .modal-action:hover,
+    .filter-chip:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .filter-chip {
+      border-color: rgba(148, 163, 184, 0.24);
+      background: rgba(255, 255, 255, 0.9);
+      color: #162033;
+    }
+
+    .filter-chip.is-active {
+      border-color: rgba(75, 124, 255, 0.36);
+      background: rgba(75, 124, 255, 0.12);
+      color: #2644a3;
+    }
+
+    .player-shell {
+      position: relative;
+    }
+
+    .player-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at top, rgba(91, 124, 255, 0.18), transparent 32%),
+        linear-gradient(180deg, rgba(7, 12, 23, 0.94), rgba(5, 9, 20, 0.98));
+      color: #eef4ff;
+      text-align: center;
+    }
+
+    .player-loading[hidden] {
+      display: none;
+    }
+
+    .player-spinner {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #5b7cff;
+      border-right-color: #21c5f6;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .player-mini-note {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: rgba(226, 232, 240, 0.82);
+    }
+
+    .game-card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      background: linear-gradient(180deg, rgba(4, 8, 18, 0.03), rgba(4, 8, 18, 0.88));
+      color: #ffffff;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .game-card:hover .game-card-overlay {
+      opacity: 1;
+    }
+
+    .game-card-tags {
+      position: absolute;
+      inset: 0 auto auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem;
+      pointer-events: none;
+    }
+
+    .game-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .game-tag.hot {
+      background: linear-gradient(135deg, #ff6f61, #ff8a4c);
+    }
+
+    .game-tag.new {
+      background: linear-gradient(135deg, #4b7cff, #21c5f6);
+    }
+
+    .game-tag.multi {
+      background: linear-gradient(135deg, #6d5dfc, #4b7cff);
+    }
+
+    .game-tag.puzzle {
+      background: linear-gradient(135deg, #10b981, #38bdf8);
+    }
+
+    .game-result-note {
+      min-height: 1.5rem;
+    }
+
+    .game-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 18, 35, 0.46);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .game-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .game-modal-panel {
+      width: min(1180px, 100%);
+      max-height: min(92vh, 980px);
+      overflow: hidden;
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background:
+        radial-gradient(circle at top right, rgba(91, 124, 255, 0.16), transparent 24%),
+        linear-gradient(180deg, rgba(10, 18, 35, 0.96), rgba(4, 8, 18, 0.98));
+      box-shadow: 0 24px 80px rgba(5, 9, 20, 0.52);
+    }
+
+    .game-modal-frame {
+      width: 100%;
+      height: min(76vh, 820px);
+      border: 0;
+      display: block;
+      background: #050914;
+    }
+
+    .game-modal-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: min(76vh, 820px);
+    }
+
+    .game-modal-body.sidebar-open {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+    }
+
+    .game-modal-sidebar {
+      display: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 14, 28, 0.86);
+      color: #e2e8f0;
+    }
+
+    .game-modal-body.sidebar-open .game-modal-sidebar {
+      display: block;
+    }
+
+    .game-modal-player {
+      position: relative;
+      min-width: 0;
+    }
+
+    .modal-info-block {
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 1rem;
+    }
+
+    .modal-info-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(148, 163, 184, 0.85);
+    }
+
+    @media (max-width: 640px) {
+      .game-modal {
+        padding: 0.75rem;
+      }
+
+      .game-modal-panel {
+        border-radius: 1.5rem;
+      }
+
+      .game-modal-frame {
+        height: 68vh;
+      }
+
+      .floating-cta {
+        left: 1rem;
+        right: 1rem;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .frame-wrap iframe {
+        min-height: 560px;
+      }
+
+      .game-modal-body.sidebar-open {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .game-modal-body.sidebar-open .game-modal-sidebar {
+        display: block;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .frame-wrap iframe {
+        min-height: 420px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "smashkarts.world",
+      "url": "https://smashkarts.world/",
+      "inLanguage": "en-US",
+      "description": "A polished browser hub to play Smash Karts online with fast access, helpful guide sections, and clear SEO structure."
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Smash Karts",
+      "url": "https://smashkarts.world/",
+      "genre": ["Action", "Racing", "Battle"],
+      "gamePlatform": ["Web Browser"],
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "inLanguage": "en-US",
+      "description": "Smash Karts is a browser-based kart arena game where players collect power-ups, drive aggressively, and try to survive chaotic online battles."
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Smash Karts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Smash Karts is a fast browser kart battle game where players race around compact arenas, collect weapons, and try to outlast the lobby."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play Smash Karts online without downloading anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. This page loads Smash Karts online directly in a browser iframe, so there is no separate download flow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do power-ups work in Smash Karts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drive through pickup boxes, keep moving to avoid easy hits, and use each weapon to control space or finish opponents at the right time."
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="noise font-sans">
+  <div class="hero-orb left-[-5rem] top-[7rem] h-52 w-52 bg-ocean/35"></div>
+  <div class="hero-orb right-[8%] top-[5rem] h-40 w-40 bg-accent/25"></div>
+  <div class="hero-grid absolute inset-x-0 top-0 h-[40rem]"></div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-2xl">
+    <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4 lg:px-8">
+      <a href="#top" class="flex shrink-0 items-center gap-3 text-sm font-bold tracking-[0.2em] text-white">
+        <span class="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-white shadow-soft">SK</span>
+        <span class="hidden sm:block">SMASHKARTS.WORLD</span>
+      </a>
+      <form id="site-search-form" class="hidden flex-1 lg:flex">
+        <label class="search-shell w-full">
+          <span class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Search</span>
+          <input id="nav-game-search" type="search" placeholder="Search games like tetris, puzzle, hook, 2048 or type smash kart">
+        </label>
+      </form>
+      <nav class="hidden items-center gap-5 text-sm font-medium text-slate-300 xl:flex">
+        <a class="transition hover:text-white" href="#play">Play</a>
+        <a class="transition hover:text-white" href="#guide">Guide</a>
+        <a class="transition hover:text-white" href="#more-games">Games</a>
+        <a class="transition hover:text-white" href="#faq">FAQ</a>
+      </nav>
+      <a href="#play" class="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-100">Play Now</a>
+    </div>
+  </header>
+
+  <a href="#play" class="floating-cta">
+    <span>Play Now</span>
+    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15">&gt;</span>
+  </a>
+
+  <main id="top">
+    <section id="play" class="relative">
+      <div class="mx-auto max-w-7xl px-4 pb-20 pt-8 lg:px-8 lg:pb-24 lg:pt-10">
+        <div class="hero-shell p-5 sm:p-7 xl:p-8">
+          <div class="grid gap-10 xl:grid-cols-[0.84fr_1.16fr]">
+            <div class="text-white">
+              <span class="dark-panel inline-flex rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-sky-200">Live browser arena</span>
+              <h1 class="mt-6 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl xl:text-6xl">
+                Smash Karts online with <span class="text-sky-300">instant play</span> and zero dead clicks.
+              </h1>
+              <p class="mt-5 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+                Open the page and the game is already the star. This homepage keeps the intro tight, pushes the arena to the top, and still carries the keyword coverage for Smash Karts online, power-ups, and school-access searches.
+              </p>
+              <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+                <a href="#main-stage" class="shine inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-base font-semibold text-slate-950 transition hover:-translate-y-0.5">Jump Into The Match</a>
+                <a href="#more-games" class="inline-flex items-center justify-center rounded-full border border-white/14 bg-white/6 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10">Browse More Games</a>
+              </div>
+              <div class="mt-7 lg:hidden">
+                <label class="search-shell">
+                  <span class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Search</span>
+                  <input id="mobile-game-search" type="search" placeholder="Search games or type smash kart">
+                </label>
+              </div>
+              <div class="mt-8 grid gap-4 sm:grid-cols-3">
+                <div class="dark-panel rounded-3xl p-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Core intent</p>
+                  <p class="mt-3 text-2xl font-extrabold">Play first</p>
+                  <p class="mt-2 text-sm leading-6 text-slate-300">The main iframe now lands in the hero instead of waiting behind a long introduction block.</p>
+                </div>
+                <div class="dark-panel rounded-3xl p-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Fast action</p>
+                  <p class="mt-3 text-2xl font-extrabold">Short rounds</p>
+                  <p class="mt-2 text-sm leading-6 text-slate-300">Tight maps, quick resets, and item pressure make Smash Karts ideal for instant browser sessions.</p>
+                </div>
+                <div class="dark-panel rounded-3xl p-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Search fit</p>
+                  <p class="mt-3 text-2xl font-extrabold">Keyword depth</p>
+                  <p class="mt-2 text-sm leading-6 text-slate-300">Smash Karts online, power-up help, school access, and similar kart-game search terms still stay visible.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="main-stage">
+              <div class="player-toolbar">
+                <div class="flex flex-wrap gap-2">
+                  <span class="dark-panel inline-flex rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-200">No Download</span>
+                  <span class="dark-panel inline-flex rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-200">Fullscreen Ready</span>
+                  <span class="dark-panel inline-flex rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-200">Mobile Friendly</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="player-toolbar-button js-fullscreen" data-fullscreen-target="main-player-shell">Fullscreen</button>
+                </div>
+              </div>
+
+              <div id="main-player-shell" class="frame-wrap frame-wrap-dark border border-white/10 p-3 sm:p-4">
+                <div class="flex items-center justify-between gap-4 px-3 pb-3 pt-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 sm:px-4">
+                  <div class="flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-rose-400"></span>
+                    <span class="h-3 w-3 rounded-full bg-amber-300"></span>
+                    <span class="h-3 w-3 rounded-full bg-emerald-300"></span>
+                  </div>
+                  <span>Smash Karts Live</span>
+                </div>
+                <div class="player-shell overflow-hidden rounded-[1.4rem]">
+                  <div id="main-player-loading" class="player-loading">
+                    <div class="player-spinner"></div>
+                    <p class="text-xl font-bold text-white">Loading Smash Karts</p>
+                    <p class="player-mini-note max-w-md">
+                      Use the fullscreen button for the cleanest arena view. New players should collect crates early, keep moving after each pickup, and attack when rivals are trapped in turns.
+                    </p>
+                  </div>
+                  <iframe
+                    id="main-game-frame"
+                    src="https://smash-karts.com/smash-karts.embed"
+                    title="Smash Karts online game embed"
+                    loading="lazy"
+                    allow="autoplay; fullscreen *; gamepad; microphone"
+                    referrerpolicy="strict-origin-when-cross-origin">
+                  </iframe>
+                </div>
+              </div>
+
+              <div class="mt-4 grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
+                <details class="dark-panel rounded-[1.6rem] p-5 text-slate-200">
+                  <summary class="cursor-pointer list-none text-base font-bold text-white">Controls & quick start</summary>
+                  <div class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+                    <p>Move with your keyboard controls, keep wide entry lines through turns, and do not waste strong pickups the moment they drop.</p>
+                    <p>A common search is <strong class="text-white">Smash Karts how to play power-ups</strong>, and the practical answer is to use each crate for position control, not just raw damage.</p>
+                  </div>
+                </details>
+                <div class="dark-panel rounded-[1.6rem] p-5 text-slate-200">
+                  <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Search coverage</p>
+                  <h2 class="mt-3 text-2xl font-bold text-white">Built for core Smash Karts queries without burying the game.</h2>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="rounded-full bg-white/8 px-3 py-2 text-sm font-semibold text-slate-200">Smash Karts online</span>
+                    <span class="rounded-full bg-white/8 px-3 py-2 text-sm font-semibold text-slate-200">Smash Karts unblocked for school</span>
+                    <span class="rounded-full bg-white/8 px-3 py-2 text-sm font-semibold text-slate-200">Smash Karts how to play power-ups</span>
+                    <span class="rounded-full bg-white/8 px-3 py-2 text-sm font-semibold text-slate-200">io kart battle game</span>
+                    <span class="rounded-full bg-white/8 px-3 py-2 text-sm font-semibold text-slate-200">best kart games like Smash Karts</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 pb-20 lg:px-8 lg:pb-24">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article class="glass rounded-[2rem] p-7 shadow-soft">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Arena design</p>
+          <h2 class="mt-4 text-2xl font-bold tracking-tight text-ink">Why this action kart battle game stands out</h2>
+          <p class="mt-4 text-base leading-7 text-mist">
+            Smash Karts keeps pressure high with compact maps, quick weapon cycles, and a constant risk-reward loop that rewards clean movement more than simple top speed.
+          </p>
+        </article>
+        <article class="glass rounded-[2rem] p-7 shadow-soft">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Battle rhythm</p>
+          <h2 class="mt-4 text-2xl font-bold tracking-tight text-ink">A true io kart battle game feel</h2>
+          <p class="mt-4 text-base leading-7 text-mist">
+            The match structure feels close to an io kart battle game because you can enter fast, react instantly, and build momentum without a long setup or lobby tutorial.
+          </p>
+        </article>
+        <article class="glass rounded-[2rem] p-7 shadow-soft">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Repeat sessions</p>
+          <h2 class="mt-4 text-2xl font-bold tracking-tight text-ink">Built for quick rematches</h2>
+          <p class="mt-4 text-base leading-7 text-mist">
+            Whether you have five minutes or a longer break, short rounds make it easy to replay, chase better timing, and experiment with different attack paths.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="guide" class="mx-auto max-w-7xl px-6 pb-20 lg:px-8 lg:pb-24">
+      <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div class="glass rounded-[2rem] p-8 shadow-panel">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Starter guide</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-ink">Smash Karts: how to play power-ups and survive longer</h2>
+          <p class="mt-4 text-base leading-7 text-mist">
+            A common query is <strong>Smash Karts how to play power-ups</strong>, and the practical answer is to treat every crate as positioning leverage: pick it up early, hold it briefly, and use it when your route funnels rivals into a narrow angle.
+          </p>
+          <div class="mt-6 rounded-3xl bg-white/80 p-5 ring-1 ring-slate-100">
+            <p class="text-sm font-semibold text-ink">Quick fundamentals</p>
+            <ul class="mt-4 space-y-3 text-sm leading-6 text-mist">
+              <li>Keep moving after grabbing an item so opponents cannot line up a clean retaliation shot.</li>
+              <li>Use corners and arena walls to break sightlines before firing heavier weapons.</li>
+              <li>Save strong pickups for chokepoints instead of spending them the moment they appear.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <article class="glass rounded-[2rem] p-6 shadow-soft">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Step 1</p>
+            <h3 class="mt-3 text-xl font-bold text-ink">Drive wide, then cut in</h3>
+            <p class="mt-3 text-sm leading-6 text-mist">Wide entry lines give you more control over drift exits and make it easier to dodge loose projectiles.</p>
+          </article>
+          <article class="glass rounded-[2rem] p-6 shadow-soft">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Step 2</p>
+            <h3 class="mt-3 text-xl font-bold text-ink">Own the crate routes</h3>
+            <p class="mt-3 text-sm leading-6 text-mist">Players who collect more boxes set the pace, because item pressure forces rivals into mistakes.</p>
+          </article>
+          <article class="glass rounded-[2rem] p-6 shadow-soft">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Step 3</p>
+            <h3 class="mt-3 text-xl font-bold text-ink">Attack where escape is limited</h3>
+            <p class="mt-3 text-sm leading-6 text-mist">Missiles and splash weapons work better when opponents must commit to a turn or narrow lane.</p>
+          </article>
+          <article class="glass rounded-[2rem] p-6 shadow-soft">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Step 4</p>
+            <h3 class="mt-3 text-xl font-bold text-ink">Reset quickly after each hit</h3>
+            <p class="mt-3 text-sm leading-6 text-mist">The best runs come from rapid recovery, not perfect play, so keep momentum and re-enter the fight fast.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="school" class="mx-auto max-w-7xl px-6 pb-20 lg:px-8 lg:pb-24">
+      <div class="glass rounded-[2rem] p-8 shadow-panel">
+        <p class="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Access note</p>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-ink">Searching for Smash Karts unblocked for school?</h2>
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <p class="text-base leading-7 text-mist">
+            Many players search for <strong>Smash Karts unblocked for school</strong> because the game runs in a browser, but access still depends on local device settings, network rules, and domain restrictions controlled by the school or workplace.
+          </p>
+          <p class="text-base leading-7 text-mist">
+            This page is designed for quick loading and clean embed behavior, which helps when you want direct browser access, though no website can guarantee bypassing a filtered network.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 pb-20 lg:px-8 lg:pb-24">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">Genre context</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-white">Best kart games like Smash Karts usually share these traits</h2>
+          <p class="mt-4 text-base leading-7 text-slate-300">
+            When players look for the best kart games like Smash Karts, they usually want the same core mix: short rounds, readable controls, aggressive weapons, and enough unpredictability to make every rematch feel different.
+          </p>
+        </div>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <article class="glass rounded-[2rem] p-6 shadow-soft">
+          <h3 class="text-xl font-bold text-ink">Short-session pacing</h3>
+          <p class="mt-3 text-sm leading-6 text-mist">Fast match loops work better for browser audiences than long progression-heavy races.</p>
+        </article>
+        <article class="glass rounded-[2rem] p-6 shadow-soft">
+          <h3 class="text-xl font-bold text-ink">Weapons with counterplay</h3>
+          <p class="mt-3 text-sm leading-6 text-mist">The strongest arena racers give players meaningful attack windows and practical ways to dodge them.</p>
+        </article>
+        <article class="glass rounded-[2rem] p-6 shadow-soft">
+          <h3 class="text-xl font-bold text-ink">Low-friction browser entry</h3>
+          <p class="mt-3 text-sm leading-6 text-mist">One-click play matters, especially for fans discovering a game through search results instead of app stores.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="more-games" class="mx-auto max-w-7xl px-6 pb-20 lg:px-8 lg:pb-24">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">More browser games</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-white">Larger game cards, visible tags, and faster search</h2>
+          <p class="mt-4 text-base leading-7 text-slate-300">
+            The extra games now behave more like a real catalog: bigger artwork, overlay-driven hover states, quick tags, and an on-page search box that filters the list instead of forcing players to scan manually.
+          </p>
+        </div>
+        <div class="glass rounded-full px-4 py-2 text-sm font-medium text-mist">12 inline-play cards</div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <label class="search-shell search-shell-light w-full max-w-xl">
+          <span class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">Find Games</span>
+          <input id="games-section-search" type="search" placeholder="Search puzzle, tetris, hook, 2048, nursery">
+        </label>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" class="filter-chip is-active js-game-filter" data-filter="all">All Games</button>
+          <button type="button" class="filter-chip js-game-filter" data-filter="arcade">Arcade</button>
+          <button type="button" class="filter-chip js-game-filter" data-filter="puzzle">Puzzle</button>
+          <button type="button" class="filter-chip js-game-filter" data-filter="classic">Classic</button>
+        </div>
+      </div>
+
+      <p id="game-results-meta" class="game-result-note mt-4 text-sm font-medium text-slate-300">Showing all 12 inline-play games.</p>
+
+      <div class="mt-8 grid gap-6 xl:grid-cols-3">
+        <div class="glass rounded-[2rem] p-7 shadow-soft js-game-group">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Spotlight picks</p>
+              <h3 class="mt-3 text-2xl font-bold tracking-tight text-ink">Fast and quirky starts</h3>
+            </div>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-mist shadow-soft">Quick rounds</span>
+          </div>
+          <div class="mt-6 grid gap-4">
+            <a href="https://azgames.io/stickman-hook.embed" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Stickman Hook" data-game-url="https://azgames.io/stickman-hook.embed" data-game-filter="arcade" data-search="stickman hook swing arcade reflex rope physics hot" data-game-tip="Release late, not early, if you want cleaner speed through each swing." data-game-controls="Mouse click or tap to hook and swing." data-game-note="Fast retries and strong motion make this one ideal for players who want immediate action." data-game-tags="hot|Arcade|Quick Retry" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/imgs/stickmanhook.jpg" alt="Stickman Hook game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Stickman Hook</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">Swing-based timing and quick retries make it a clean follow-up for players who like fast movement.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Embed</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://azgames.io/trap-the-cat.embed" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Trap the Cat" data-game-url="https://azgames.io/trap-the-cat.embed" data-game-filter="puzzle" data-search="trap the cat puzzle grid strategy logic trap" data-game-tip="Do not chase the cat directly. Build a wall two moves ahead instead." data-game-controls="Mouse or touch to place blocking tiles." data-game-note="A slower grid strategy game that gives the shelf more decision-making depth." data-game-tags="puzzle|Strategy" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/imgs/trap-the-cat.jpg" alt="Trap the Cat game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Trap the Cat</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A faster-thinking grid trap game that changes pace without losing the one-more-round loop.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Embed</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://azgames.io/wacky-nursery" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Wacky Nursery" data-game-url="https://azgames.io/wacky-nursery" data-game-filter="arcade" data-search="wacky nursery weird funny oddball adventure new story" data-game-tip="Treat each room like a clue path instead of rushing the first object you see." data-game-controls="Keyboard and mouse depending on scene actions." data-game-note="This card adds a stranger mood and keeps the catalog from feeling too predictable." data-game-tags="new|Oddball|Adventure" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/cache/upload/imgs/wackynursery1-m200x200.webp" alt="Wacky Nursery game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Wacky Nursery</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A stranger, more playful pick for visitors who want humor and surprise instead of pure competition.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Open</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://gamea.azgame.io/stack-rush/" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Stack Rush" data-game-url="https://gamea.azgame.io/stack-rush/" data-game-filter="arcade" data-search="stack rush arcade runner stack reflex speed" data-game-tip="Keep your lane changes clean so your stack stays stable through tight paths." data-game-controls="Keyboard or touch controls depending on device." data-game-note="A low-friction runner that keeps the site feeling fast after the main kart session." data-game-tags="Arcade|Runner|Fast" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://gamea.azgame.io/stack-rush/25101601/loading.png" alt="Stack Rush game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Stack Rush</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">Clean, fast arcade progression that works well as a low-friction second click after a kart battle session.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Open</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="glass rounded-[2rem] p-7 shadow-soft js-game-group">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Thinking lane</p>
+              <h3 class="mt-3 text-2xl font-bold tracking-tight text-ink">Logic and slower-play picks</h3>
+            </div>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-mist shadow-soft">Think first</span>
+          </div>
+          <div class="mt-6 grid gap-4">
+            <a href="https://gamea.azgame.io/golf-puzzle/" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Golf Puzzle" data-game-url="https://gamea.azgame.io/golf-puzzle/" data-game-filter="puzzle" data-search="golf puzzle shot precision calm sports logic" data-game-tip="Think in bank angles before power. Cleaner paths matter more than brute force." data-game-controls="Mouse drag or touch to aim and release." data-game-note="A calmer precision game that balances the catalog against pure action picks." data-game-tags="puzzle|Precision" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://gamea.azgame.io/golf-puzzle/26012901/loading.png" alt="Golf Puzzle game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Golf Puzzle</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A calmer precision game for users who want controlled shots and short tactical problem solving.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Open</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://azgames.io/brain-lines" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Brain Lines" data-game-url="https://azgames.io/brain-lines" data-game-filter="puzzle" data-search="brain lines physics draw puzzle logic sketch" data-game-tip="Use the minimum line possible. Extra weight often causes more chaos than help." data-game-controls="Draw with mouse or touch input." data-game-note="Physics drawing keeps the puzzle lane visually distinct from stacking and number games." data-game-tags="puzzle|Physics|Drawing" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/cache/upload/imgs/brainlines-m200x200.webp" alt="Brain Lines game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Brain Lines</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">Physics-flavored drawing puzzles offer a good contrast to Smash Karts' speed-first loop.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Open</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://gamea.azgame.io/merge-infinity/" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Merge Infinity" data-game-url="https://gamea.azgame.io/merge-infinity/" data-game-filter="puzzle" data-search="merge infinity numbers puzzle board strategy merge" data-game-tip="Protect open board space for future chain merges instead of chasing tiny immediate gains." data-game-controls="Mouse or touch to place and merge tiles." data-game-note="A slower progression loop for players who like board control more than reflex play." data-game-tags="puzzle|Numbers|Board" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://gamea.azgame.io/merge-infinity/25121101/loading.png" alt="Merge Infinity game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Merge Infinity</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A number-merging session game that fits users who prefer progression and board control over reaction speed.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Open</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://azgames.io/dark-loop" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Dark Loop" data-game-url="https://azgames.io/dark-loop" data-game-filter="puzzle" data-search="dark loop puzzle experimental weird logic level loop" data-game-tip="If a level seems impossible, question the assumption the level wants you to break." data-game-controls="Keyboard or mouse depending on room interactions." data-game-note="This one gives the library a more experimental puzzle mood and avoids sameness." data-game-tags="puzzle|Experimental|Loop" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/cache/upload/imgs/darkloop-m200x200.webp" alt="Dark Loop game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Dark Loop</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A more experimental puzzle choice for visitors who want pattern recognition and layered level logic.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Open</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="glass rounded-[2rem] p-7 shadow-soft js-game-group">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Evergreen shelf</p>
+              <h3 class="mt-3 text-2xl font-bold tracking-tight text-ink">Always-relevant casual picks</h3>
+            </div>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-mist shadow-soft">Evergreen</span>
+          </div>
+          <div class="mt-6 grid gap-4">
+            <a href="https://azgames.io/bricky-blast" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Bricky Blast" data-game-url="https://azgames.io/bricky-blast" data-game-filter="classic" data-search="bricky blast classic bricks score blocks clear arcade" data-game-tip="Chase wide clears early so later board states do not choke your options." data-game-controls="Mouse or touch depending on the stage input pattern." data-game-note="A recognizable clear-and-score loop that works well for casual retention." data-game-tags="classic|Score Chase" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/cache/upload/imgs/brickyblast-m200x200.webp" alt="Bricky Blast game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Bricky Blast</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A familiar destroy-and-clear loop that works well for players chasing quick score improvement.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Open</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://azgames.io/tetris.embed" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Tetris" data-game-url="https://azgames.io/tetris.embed" data-game-filter="classic" data-search="tetris classic blocks line clear stack evergreen hot" data-game-tip="Keep one clean lane open and do not build a jagged skyline too early." data-game-controls="Keyboard controls with directional movement and rotations." data-game-note="An evergreen click target because players instantly understand what this card offers." data-game-tags="hot|classic|Evergreen" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/imgs/tetristhumb.png" alt="Tetris game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Tetris</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">An evergreen fit for visitors who want instantly readable rules and a pure high-score loop.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Embed</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://azgames.io/2048.embed" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="2048" data-game-url="https://azgames.io/2048.embed" data-game-filter="classic" data-search="2048 classic numbers merge casual puzzle" data-game-tip="Keep your highest tile anchored in one corner and rotate around it." data-game-controls="Arrow keys, swipe, or touch depending on device." data-game-note="Low-stress and broad-audience friendly, which makes it useful for casual retention." data-game-tags="classic|Numbers|Casual" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/imgs/2048.jpg" alt="2048 game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">2048</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A low-stress number puzzle that gives the page an evergreen casual option with broad appeal.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Embed</span>
+                </div>
+              </div>
+            </a>
+            <a href="https://azgames.io/sugar-sugar.embed" target="_blank" rel="noopener noreferrer" class="game-card ring-1 ring-slate-100 js-inline-game" data-game-title="Sugar, Sugar" data-game-url="https://azgames.io/sugar-sugar.embed" data-game-filter="puzzle" data-search="sugar sugar puzzle drawing physics casual" data-game-tip="Draw less at first. Small funnels are easier to correct than oversized ones." data-game-controls="Mouse or touch to draw paths and shapes." data-game-note="A gentle drawing puzzler that slows the catalog down in a useful way and adds visual variety." data-game-tags="puzzle|Drawing|Casual" aria-haspopup="dialog">
+              <div class="game-thumb">
+                <img src="https://azgames.io/upload/imgs/sugarsugar1.png" alt="Sugar, Sugar game cover" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-ink">Sugar, Sugar</p>
+                    <p class="mt-2 text-sm leading-6 text-mist">A gentle physics puzzler that slows the pace and widens the page beyond pure action or racing traffic.</p>
+                  </div>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-mist">Embed</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p id="game-empty" class="mt-8 hidden rounded-[1.5rem] border border-slate-200/80 bg-white/85 px-5 py-4 text-sm font-medium text-mist shadow-soft">
+        No matching games found. Try a broader term like <span class="font-semibold text-ink">puzzle</span>, <span class="font-semibold text-ink">classic</span>, or <span class="font-semibold text-ink">tetris</span>.
+      </p>
+    </section>
+
+    <section id="faq" class="mx-auto max-w-5xl px-6 pb-24 lg:px-8">
+      <div class="text-center">
+        <p class="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">FAQ</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-white">Quick answers before you jump in</h2>
+      </div>
+      <div class="mt-10 grid gap-5">
+        <article class="glass rounded-[2rem] p-6 shadow-soft">
+          <h3 class="text-xl font-bold text-ink">What is Smash Karts?</h3>
+          <p class="mt-3 text-base leading-7 text-mist">It is a browser-based combat racer where movement, item timing, and weapon pressure matter more than long race tracks.</p>
+        </article>
+        <article class="glass rounded-[2rem] p-6 shadow-soft">
+          <h3 class="text-xl font-bold text-ink">Do I need to install anything?</h3>
+          <p class="mt-3 text-base leading-7 text-mist">No. This page is built around direct browser play, so the embedded game is the main interaction.</p>
+        </article>
+        <article class="glass rounded-[2rem] p-6 shadow-soft">
+          <h3 class="text-xl font-bold text-ink">What should new players focus on first?</h3>
+          <p class="mt-3 text-base leading-7 text-mist">Learn the map loops, keep item boxes in your route, and avoid firing powerful pickups just because they are available.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="game-modal" class="game-modal" aria-hidden="true">
+    <div class="game-modal-panel" role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-white/5 px-4 py-4 backdrop-blur-xl sm:px-6">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Play without leaving</p>
+          <h2 id="game-modal-title" class="mt-1 truncate text-xl font-bold text-white sm:text-2xl">Mini Game</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="game-modal-tips" type="button" class="modal-action" aria-pressed="false">Tips</button>
+          <button id="game-modal-fullscreen" type="button" class="modal-action">Fullscreen</button>
+          <a id="game-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="modal-action hidden sm:inline-flex">Open in New Tab</a>
+          <button id="game-modal-close" type="button" class="modal-action" aria-label="Close game modal">Close</button>
+        </div>
+      </div>
+      <div id="game-modal-body" class="game-modal-body">
+        <div id="game-modal-player" class="game-modal-player">
+          <div id="game-modal-loading" class="player-loading">
+            <div class="player-spinner"></div>
+            <p class="text-xl font-bold text-white">Loading mini game</p>
+            <p class="player-mini-note max-w-md">The player opens inside your site. Use fullscreen for the cleanest view or open a new tab if the source stalls.</p>
+          </div>
+          <iframe
+            id="game-modal-frame"
+            class="game-modal-frame"
+            src="about:blank"
+            title="Mini game player"
+            loading="lazy"
+            allow="autoplay; fullscreen *; gamepad; microphone"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+        <aside id="game-modal-sidebar" class="game-modal-sidebar">
+          <div class="space-y-4 p-4 sm:p-5">
+            <div class="modal-info-block">
+              <p class="modal-info-label">Quick Tip</p>
+              <p id="game-modal-tip" class="mt-3 text-sm leading-7 text-slate-200">Open a game card to load contextual tips here.</p>
+            </div>
+            <div class="modal-info-block">
+              <p class="modal-info-label">Controls</p>
+              <p id="game-modal-controls" class="mt-3 text-sm leading-7 text-slate-200">The current game controls will appear here.</p>
+            </div>
+            <div class="modal-info-block">
+              <p class="modal-info-label">Why Play</p>
+              <p id="game-modal-note" class="mt-3 text-sm leading-7 text-slate-200">Each game card can feed a short note so the side panel stays useful while loading.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-white/10 bg-slate-950/55 py-8 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 text-sm text-slate-400 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <p>&copy; <span id="year"></span> smashkarts.world. Browser-first access to Smash Karts online.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#play" class="transition hover:text-white">Play</a>
+        <a href="#guide" class="transition hover:text-white">Guide</a>
+        <a href="#more-games" class="transition hover:text-white">More Games</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const siteSearchForm = document.getElementById("site-search-form");
+    const navGameSearch = document.getElementById("nav-game-search");
+    const mobileGameSearch = document.getElementById("mobile-game-search");
+    const gamesSectionSearch = document.getElementById("games-section-search");
+    const searchInputs = [navGameSearch, mobileGameSearch, gamesSectionSearch].filter(Boolean);
+    const filterButtons = Array.from(document.querySelectorAll(".js-game-filter"));
+    const resultsMeta = document.getElementById("game-results-meta");
+    const gameEmpty = document.getElementById("game-empty");
+    const mainGameFrame = document.getElementById("main-game-frame");
+    const mainPlayerLoading = document.getElementById("main-player-loading");
+    const gameModal = document.getElementById("game-modal");
+    const gameModalBody = document.getElementById("game-modal-body");
+    const gameModalSidebar = document.getElementById("game-modal-sidebar");
+    const gameModalTitle = document.getElementById("game-modal-title");
+    const gameModalFrame = document.getElementById("game-modal-frame");
+    const gameModalLink = document.getElementById("game-modal-link");
+    const gameModalClose = document.getElementById("game-modal-close");
+    const gameModalTips = document.getElementById("game-modal-tips");
+    const gameModalFullscreen = document.getElementById("game-modal-fullscreen");
+    const gameModalLoading = document.getElementById("game-modal-loading");
+    const gameModalTip = document.getElementById("game-modal-tip");
+    const gameModalControls = document.getElementById("game-modal-controls");
+    const gameModalNote = document.getElementById("game-modal-note");
+    const inlineGameCards = Array.from(document.querySelectorAll(".js-inline-game"));
+    const gameGroups = Array.from(document.querySelectorAll(".js-game-group"));
+    const fullscreenButtons = Array.from(document.querySelectorAll(".js-fullscreen"));
+    let previousFocusedElement = null;
+    let activeGameFilter = "all";
+    let currentSearch = "";
+
+    function normalize(value) {
+      return (value || "").toLowerCase().trim();
+    }
+
+    function syncSearchInputs(source, value) {
+      searchInputs.forEach((input) => {
+        if (input !== source) {
+          input.value = value;
+        }
+      });
+    }
+
+    function getTagClass(tag) {
+      const key = normalize(tag);
+      if (key === "hot") {
+        return "game-tag hot";
+      }
+      if (key === "new") {
+        return "game-tag new";
+      }
+      if (key === "multiplayer") {
+        return "game-tag multi";
+      }
+      if (key === "puzzle") {
+        return "game-tag puzzle";
+      }
+      return "game-tag";
+    }
+
+    function enhanceGameCards() {
+      inlineGameCards.forEach((card) => {
+        const thumb = card.querySelector(".game-thumb");
+        if (!thumb) {
+          return;
+        }
+
+        if (!thumb.querySelector(".game-card-tags")) {
+          const tagWrap = document.createElement("div");
+          tagWrap.className = "game-card-tags";
+          const tags = (card.dataset.gameTags || "")
+            .split("|")
+            .map((tag) => tag.trim())
+            .filter(Boolean)
+            .slice(0, 3);
+
+          tags.forEach((tag) => {
+            const badge = document.createElement("span");
+            badge.className = getTagClass(tag);
+            badge.textContent = tag;
+            tagWrap.appendChild(badge);
+          });
+
+          if (tagWrap.childNodes.length) {
+            thumb.appendChild(tagWrap);
+          }
+        }
+
+        if (!thumb.querySelector(".game-card-overlay")) {
+          const overlay = document.createElement("div");
+          overlay.className = "game-card-overlay";
+          overlay.innerHTML = [
+            '<span class="text-sm font-bold uppercase tracking-[0.16em]">Quick Play</span>',
+            '<span class="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold">Inline</span>'
+          ].join("");
+          thumb.appendChild(overlay);
+        }
+      });
+    }
+
+    function updateGameFilters() {
+      const isMainGameQuery = currentSearch.includes("smash") || currentSearch.includes("kart");
+      const searchTerm = isMainGameQuery ? "" : currentSearch;
+      let visibleCount = 0;
+
+      inlineGameCards.forEach((card) => {
+        const matchesText = !searchTerm || (card.dataset.search || "").includes(searchTerm);
+        const matchesFilter = activeGameFilter === "all" || card.dataset.gameFilter === activeGameFilter;
+        const shouldShow = matchesText && matchesFilter;
+        card.hidden = !shouldShow;
+        if (shouldShow) {
+          visibleCount += 1;
+        }
+      });
+
+      gameGroups.forEach((group) => {
+        group.hidden = !group.querySelector(".js-inline-game:not([hidden])");
+      });
+
+      if (isMainGameQuery && currentSearch) {
+        resultsMeta.textContent = "Search matched Smash Karts. Use the hero player or the floating Play Now button to jump straight back into the main game.";
+      } else if (!currentSearch && activeGameFilter === "all") {
+        resultsMeta.textContent = "Showing all 12 inline-play games.";
+      } else if (visibleCount) {
+        resultsMeta.textContent = `Showing ${visibleCount} game${visibleCount === 1 ? "" : "s"} for the current search.`;
+      } else {
+        resultsMeta.textContent = "No games match the current search or filter.";
+      }
+
+      gameEmpty.classList.toggle("hidden", visibleCount !== 0 || (isMainGameQuery && currentSearch));
+    }
+
+    function setActiveFilter(nextFilter) {
+      activeGameFilter = nextFilter;
+      filterButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.filter === nextFilter);
+      });
+      updateGameFilters();
+    }
+
+    searchInputs.forEach((input) => {
+      input.addEventListener("input", () => {
+        currentSearch = normalize(input.value);
+        syncSearchInputs(input, input.value);
+        updateGameFilters();
+      });
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setActiveFilter(button.dataset.filter || "all");
+      });
+    });
+
+    siteSearchForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const query = normalize(navGameSearch?.value);
+      currentSearch = query;
+      syncSearchInputs(navGameSearch, navGameSearch?.value || "");
+      updateGameFilters();
+
+      if (!query || query.includes("smash") || query.includes("kart")) {
+        document.getElementById("play")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      document.getElementById("more-games")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      gamesSectionSearch?.focus();
+    });
+
+    async function toggleFullscreenById(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) {
+        return;
+      }
+
+      try {
+        if (document.fullscreenElement === target) {
+          await document.exitFullscreen();
+        } else {
+          await target.requestFullscreen();
+        }
+      } catch (error) {
+        console.error("Fullscreen request failed", error);
+      }
+    }
+
+    fullscreenButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        toggleFullscreenById(button.dataset.fullscreenTarget || "");
+      });
+    });
+
+    mainGameFrame?.addEventListener("load", () => {
+      if (mainPlayerLoading) {
+        mainPlayerLoading.hidden = true;
+      }
+    });
+
+    function setModalSidebar(open) {
+      gameModalBody.classList.toggle("sidebar-open", open);
+      gameModalTips.setAttribute("aria-pressed", String(open));
+    }
+
+    function openGameModal(card) {
+      previousFocusedElement = card || document.activeElement;
+      gameModalTitle.textContent = card.dataset.gameTitle || "Mini Game";
+      gameModalLink.href = card.dataset.gameUrl || card.href;
+      gameModalTip.textContent = card.dataset.gameTip || "Open a game to load contextual tips.";
+      gameModalControls.textContent = card.dataset.gameControls || "Controls will appear here when available.";
+      gameModalNote.textContent = card.dataset.gameNote || "A short note will appear here when the selected card provides one.";
+      gameModalLoading.hidden = false;
+      setModalSidebar(false);
+      gameModalFrame.src = card.dataset.gameUrl || card.href;
+      gameModal.classList.add("is-open");
+      gameModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      gameModalClose.focus();
+    }
+
+    function closeGameModal() {
+      gameModal.classList.remove("is-open");
+      gameModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      setModalSidebar(false);
+      gameModalFrame.src = "about:blank";
+      if (previousFocusedElement && typeof previousFocusedElement.focus === "function") {
+        previousFocusedElement.focus();
+      }
+    }
+
+    inlineGameCards.forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+        event.preventDefault();
+        openGameModal(card);
+      });
+    });
+
+    gameModalFrame.addEventListener("load", () => {
+      gameModalLoading.hidden = true;
+    });
+
+    gameModalTips.addEventListener("click", () => {
+      setModalSidebar(!gameModalBody.classList.contains("sidebar-open"));
+    });
+
+    gameModalFullscreen.addEventListener("click", () => {
+      toggleFullscreenById("game-modal-player");
+    });
+
+    gameModalClose.addEventListener("click", closeGameModal);
+
+    gameModal.addEventListener("click", (event) => {
+      if (event.target === gameModal) {
+        closeGameModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && gameModal.classList.contains("is-open")) {
+        closeGameModal();
+      }
+    });
+
+    enhanceGameCards();
+    updateGameFilters();
+  </script>
+</body>
+</html>
